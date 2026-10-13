@@ -18,8 +18,8 @@ import { rehypePlaceholder } from './src/lib/rehype-placeholder.mjs';
  */
 export default defineConfig({
   
-  site: 'https://nyx-11744.github.io',
-  base: '/team-website',
+  site: 'https://nyx11744.org',
+  base: '/',
   trailingSlash: 'ignore',
   integrations: [mdx(), sitemap()],
   markdown: {

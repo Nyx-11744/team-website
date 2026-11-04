@@ -1,5 +1,5 @@
 ---
-name: Robot Name TBD
+name: "Liability"
 year: 2026
 season: "2026 Offseason"
 game: REBUILT
@@ -8,18 +8,16 @@ summary: The object of REBUILT, is to collect and shoot foam ball "Fuel" into th
 order: 0
 
 # Drop photos in public/robots/2026-offseason/ then set the filename here.
-hero: back-render.png
+hero: irl_closeup.png
 
 specs:
   - label: Weight
-    value: TBD
-  - label: BPS
-    value: TBD
+    value: ~106 lbs
   - label: Trench Capable
     value: Yes
 
 # Filenames inside public/robots/2026-offseason/
-gallery: ["back-render.png", "robot-full.png"]
+gallery: ["irl_closeup.png", "back-render.png", "robot-full.png", "irl_left.jpg", "irl_right.jpg", "side-render.png", "pits.png"]
 
 # One block per subsystem. `order` sorts them low to high. Each of overview,
 # design, fabrication, electrical, and code is a plain paragraph of text.
@@ -35,7 +33,7 @@ subsystems:
   - name: Indexer
     order: 3
     image: indexer.png
-    overview: The bottom of the hopper has a slanted roller floor to transfer fuel into the shooter efficiently.
+    overview: The bottom of the hopper has a slanted roller floor to transfer fuel into the shooter efficiently. It is driven by two Kraken x60s on the underside of the roller floor.
   - name: Shooter
     order: 4
     image: shooter-front.png
@@ -50,8 +48,11 @@ Coming soon!
 ## Software features
 
 - Autoaim
+  - Easier and more accurate controls- automatically adjusts shooter velocity, swerve heading, and hood angle with the press of a button
+  - Interpolated lookup tables (LUTs) to find the ideal hood angle and shooter velocity for any distance from the Hub
+  - Works for automatically passing back to our Alliance Zone- the hood angle is fixed at a high position to get a more horizontal launch trajectory, and shooter velocity varies with distance
 - Shoot on the move (SOTM)
+  - LUTs for time of flight used to calculate a virtual target that swerve orients to instead of the Hub to allow for accurate shoot on the move
 - High Frequency Odometry
 - TalonFX PID loops
-
-Details coming soon!
+  - All PID and FF loops run directly on the TalonFX controllers for higher frequency and to offload PID/FF computation from the RoboRIO

@@ -18,11 +18,32 @@
   "fiscalSponsor": {
     "name": "Amazing Grace Academy",
     "role": "Fiscal Sponsor",
-    "logo": "amazinggrace.png",
+    "logo": "grace.png",
     "url": "https://ezjoin.events/"
   },
 
   "sponsors": [
+    {
+      "name": "NASA",
+      "tier": "platinum",
+      "logo": "nasa.png",
+      "url": "https://www.nasa.gov/",
+      "order": 1
+    },
+    {
+      "name": "Argosy Foundation",
+      "tier": "platinum",
+      "logo": "argosy.png",
+      "url": "https://www.argosyfnd.org/",
+      "order": 2
+    },
+    {
+      "name": "Qualcomm",
+      "tier": "platinum",
+      "logo": "qualcomm.png",
+      "url": "https://www.qualcomm.com/",
+      "order": 3
+    },
     {
       "name": "Apple",
       "tier": "gold",
@@ -33,21 +54,21 @@
     {
       "name": "Amazing Grace Academy",
       "tier": "gold",
-      "logo": "amazinggrace.png",
+      "logo": "grace.png",
       "url": "https://ezjoin.events/",
       "order": 2
     },    
     {
       "name": "Fabworks",
       "tier": "bronze",
-      "logo": "fabworks.jpg",
+      "logo": "fabworks.png",
       "url": "https://www.fabworks.com/",
       "order": 1
     },
     {
       "name": "TheNex",
       "tier": "bronze",
-      "logo": "thenex.jpg",
+      "logo": "thenex.png",
       "url": "https://www.thenexinc.com/",
       "order": 2
     }

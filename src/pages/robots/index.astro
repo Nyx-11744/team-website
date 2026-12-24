@@ -16,23 +16,20 @@ const robots = (await getCollection('robots')).sort(byOrder);
 
   <section class="section">
     <div class="wrap">
-      <div class="rgrid">
+      <div class="rlist">
         {robots.map((r) => (
           <a class="rcard" href={url(`/robots/${r.id}`)}>
+            <div class="rcard__body">
+              <span class="rcard__season">{r.data.season}</span>
+              <h2>{r.data.name}</h2>
+              <span class="rcard__link">View breakdown →</span>
+            </div>
             <Placeholder
               src={r.data.hero ? url(`/robots/${r.id}/${r.data.hero}`) : null}
               alt={r.data.name}
               label="Robot photo coming soon"
               ratio="16 / 10"
             />
-            <div class="rcard__body">
-              <div class="rcard__meta">
-                <span class="rcard__season">{r.data.season}</span>
-              </div>
-              <h2 class="ph">{r.data.name}</h2>
-              <p class="ph">{r.data.summary}</p>
-              <span class="rcard__link">View breakdown →</span>
-            </div>
           </a>
         ))}
       </div>
@@ -43,13 +40,14 @@ const robots = (await getCollection('robots')).sort(byOrder);
 </Base>
 
 <style>
-  .rgrid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .rlist { display: grid; gap: 1.5rem; }
 
   .rcard {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--bg-card);
@@ -62,15 +60,19 @@ const robots = (await getCollection('robots')).sort(byOrder);
     transform: translateY(-2px);
   }
 
-  .rcard__meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
   .rcard__season {
+    display: block;
+    margin-bottom: 0.6rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent-soft);
   }
-  .rcard h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-  .rcard p { font-size: 0.92rem; }
+  .rcard h2 { margin-bottom: 1rem; }
   .rcard__link { font-size: 0.88rem; font-weight: 600; color: var(--accent-soft); }
+
+  @media (max-width: 700px) {
+    .rcard { grid-template-columns: 1fr; }
+  }
 </style>

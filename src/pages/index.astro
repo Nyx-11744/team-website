@@ -8,16 +8,13 @@ import SponsorCard from '../components/SponsorCard.astro';
 import site from '../config/site';
 import sponsorData from '../data/sponsors.json';
 import sponsorshipData from '../data/sponsorship.json';
-import { loadPage, byOrder, isPlaceholder } from '../lib/content';
+import { loadPage, byOrder } from '../lib/content';
 import { url } from '../lib/url';
 
 const { lede, description, Content, components } = await loadPage('home');
 
 const robots = (await getCollection('robots')).sort(byOrder);
 const featured = robots[0];
-const subsystems = featured
-  ? [...featured.data.subsystems].sort((a, b) => a.order - b.order)
-  : [];
 
 const tierRank = new Map(sponsorshipData.tiers.map((t) => [t.id, t.order]));
 
@@ -78,13 +75,7 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
     <section class="section section--tight robot-feature">
       <div class="wrap robot-feature__inner">
         <div>
-          <h2 class="ph">{featured.data.name}</h2>
-          <p class="ph">{featured.data.summary}</p>
-          <ul class="chiplist">
-            {subsystems.map((s) => (
-              <li class:list={['chip', { ph: isPlaceholder(s.name) }]}>{s.name}</li>
-            ))}
-          </ul>
+          <h2>{featured.data.name}</h2>
           <a class="btn btn--ghost" href={url(`/robots/${featured.id}`)}>Robot breakdown</a>
         </div>
         <Placeholder
@@ -192,23 +183,6 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
     grid-template-columns: 1fr 1fr;
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
-  }
-
-  .chiplist {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0;
-    margin: 1.25rem 0 1.75rem;
-  }
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.03);
   }
 
   .marquee {

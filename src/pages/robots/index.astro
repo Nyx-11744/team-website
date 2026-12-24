@@ -17,6 +17,12 @@ const robots = (await getCollection('robots')).sort(byOrder);
   <section class="section">
     <div class="wrap">
       <div class="rlist">
+        <div class="rcard rcard--soon">
+          <div class="rcard__body">
+            <span class="rcard__season">2027</span>
+            <h2>Coming soon</h2>
+          </div>
+        </div>
         {robots.map((r) => (
           <a class="rcard" href={url(`/robots/${r.id}`)}>
             <div class="rcard__body">
@@ -40,13 +46,12 @@ const robots = (await getCollection('robots')).sort(byOrder);
 </Base>
 
 <style>
-  .rlist { display: grid; gap: 1.5rem; }
+  .rlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 
   .rcard {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    align-items: center;
-    gap: clamp(1.25rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -70,9 +75,23 @@ const robots = (await getCollection('robots')).sort(byOrder);
     color: var(--accent-soft);
   }
   .rcard h2 { margin-bottom: 1rem; }
-  .rcard__link { font-size: 0.88rem; font-weight: 600; color: var(--accent-soft); }
+  .rcard__link { font-size: 1.1rem; font-weight: 600; color: var(--accent-soft); }
+
+  /* Upcoming season: not a link, so no hover lift. */
+  .rcard--soon,
+  .rcard--soon:hover {
+    border: 1px dashed var(--line-strong);
+    background: transparent;
+    justify-content: center;
+    text-align: center;
+    min-height: 14rem;
+    transform: none;
+  }
+  .rcard--soon .rcard__season,
+  .rcard--soon h2 { color: var(--accent-bright); }
+  .rcard--soon h2 { margin-bottom: 0; }
 
   @media (max-width: 700px) {
-    .rcard { grid-template-columns: 1fr; }
+    .rlist { grid-template-columns: 1fr; }
   }
 </style>

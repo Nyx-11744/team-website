@@ -10,32 +10,32 @@
     {
       "name": "Design / CAD",
       "order": 1,
-      "description": "Designs the robot and turns ideas into detailed CAD models and assemblies."
+      "description": "Creates CAD models and handles designing the robot"
     },
     {
       "name": "Fabrication",
       "order": 2,
-      "description": "Turns designs into hardware through machining, cutting, 3D printing, assembly, and hands-on fabrication."
+      "description": "Turns designs into hardware through machining, cutting, 3D printing, and assembly"
     },
     {
       "name": "Electrical",
       "order": 3,
-      "description": "Builds the robot's electrical system and wires motors, sensors, and other electrical components."
+      "description": "Wires the robot's motors, sensors, and other electrical components"
     },
     {
       "name": "Software",
       "order": 4,
-      "description": "Programs the robot's controls, autonomous routines, vision, and other systems that bring the robot to life."
+      "description": "Programs the robot's controls, autos, vision, and more"
     },
     {
       "name": "Business / Outreach",
       "order": 5,
-      "description": "Handles sponsors, fundraising, communications, outreach, and the backbone of our team that keeps us running."
+      "description": "Handles sponsors, fundraising, communications, and outreach"
     },
     {
       "name": "Strategy / Scouting",
       "order": 6,
-      "description": "Studies the game and develops match strategies to help Nyx make better decisions on the field."
+      "description": "Collects and analyzes data from events to improve match performance"
     }
   ]
 }

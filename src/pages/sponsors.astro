@@ -9,7 +9,7 @@ import sponsorshipData from '../data/sponsorship.json';
 import { loadPage } from '../lib/content';
 import { url } from '../lib/url';
 
-const { title, eyebrow, lede, description } = await loadPage('sponsors');
+const { title, lede, description } = await loadPage('sponsors');
 const ask = await loadPage('sponsorship');
 
 /** Ascending (Bronze to Platinum), matching the sponsorship packet. */
@@ -33,7 +33,7 @@ const anyAsterisk = perks.some((p) => p.asterisk);
 ---
 
 <Base title="Sponsors" description={description}>
-  <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
+  <PageHeader title={title} lede={lede} />
 
   {fiscal && (
     <section class="section section--tight">
@@ -63,7 +63,6 @@ const anyAsterisk = perks.some((p) => p.asterisk);
 
   <section class="section" id="become-a-sponsor">
     <div class="wrap">
-      <span class="eyebrow">{ask.eyebrow}</span>
       <h2>{ask.title}</h2>
       <p class="lede">{ask.lede}</p>
 

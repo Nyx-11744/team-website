@@ -45,7 +45,6 @@ const pages = defineCollection({
   loader: glob({ base: 'src/content/pages', pattern: '**/*.mdx' }),
   schema: z.object({
     title: z.string(),
-    eyebrow: z.string().optional(),
     lede: z.string().optional(),
     description: z.string().optional(),
   }),
@@ -58,7 +57,6 @@ const robots = defineCollection({
     year: z.number(),
     season: z.string(),
     game: z.string(),
-    status: z.string().default('Complete'),
     summary: z.string(),
     /** Filename inside public/robots/<id>/ — leave unset for a placeholder. */
     hero: z.string().optional(),

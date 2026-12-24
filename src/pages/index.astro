@@ -11,7 +11,7 @@ import sponsorshipData from '../data/sponsorship.json';
 import { loadPage, byOrder, isPlaceholder } from '../lib/content';
 import { url } from '../lib/url';
 
-const { lede, description, eyebrow, Content, components } = await loadPage('home');
+const { lede, description, Content, components } = await loadPage('home');
 
 const robots = (await getCollection('robots')).sort(byOrder);
 const featured = robots[0];
@@ -42,7 +42,6 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
   <section class="hero">
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <span class="eyebrow">FRC Team {site.teamNumber} / {site.location}</span>
         <h1 class="hero__title">
           <span class="hero__name">Nyx</span>
           <span class="hero__sub ph">{lede}</span>
@@ -70,7 +69,6 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
 
   <section class="section">
     <div class="wrap">
-      <span class="eyebrow">{eyebrow}</span>
       <Prose><Content components={components} /></Prose>
       <a class="arrow-link" href={url('/about')}>More about Nyx →</a>
     </div>
@@ -80,7 +78,6 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
     <section class="section section--tight robot-feature">
       <div class="wrap robot-feature__inner">
         <div>
-          <span class="eyebrow">{featured.data.season}</span>
           <h2 class="ph">{featured.data.name}</h2>
           <p class="ph">{featured.data.summary}</p>
           <ul class="chiplist">
@@ -102,7 +99,6 @@ const marqueeRepeats = Array.from({ length: MARQUEE_SETS - 1 }, () => strip).fla
 
   <section class="section">
     <div class="wrap">
-      <span class="eyebrow">Our sponsors</span>
       <h2>Built with the support of</h2>
       <p class="lede">
         Grace Academy serves as our fiscal sponsor. These partners

@@ -5,7 +5,7 @@ import site from '../config/site';
 import { loadPage } from '../lib/content';
 import { url } from '../lib/url';
 
-const { title, eyebrow, lede, description } = await loadPage('contact');
+const { title, lede, description } = await loadPage('contact');
 
 const reasons = [
   { title: 'Sponsors & partners', body: 'Sponsorship, in-kind donations, machine time, or a facility tour.', cta: 'Sponsorship info', href: url('/sponsors#become-a-sponsor'), subject: 'Sponsoring Nyx 11744' },
@@ -16,7 +16,7 @@ const reasons = [
 ---
 
 <Base title="Contact" description={description}>
-  <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
+  <PageHeader title={title} lede={lede} />
 
   <section class="section">
     <div class="wrap contact">

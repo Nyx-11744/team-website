@@ -110,24 +110,6 @@ img { max-width: 100%; display: block; }
 .section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
 .section--tight { padding-block: clamp(2.5rem, 6vw, 4rem); }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  margin-bottom: 1rem;
-}
-.eyebrow::before {
-  content: '';
-  width: 1.75rem;
-  height: 1px;
-  background: var(--accent);
-}
-
 .lede {
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   color: var(--text-muted);

@@ -7,12 +7,12 @@ import Placeholder from '../../components/Placeholder.astro';
 import { loadPage, byOrder } from '../../lib/content';
 import { url } from '../../lib/url';
 
-const { title, eyebrow, lede, description } = await loadPage('robots');
+const { title, lede, description } = await loadPage('robots');
 const robots = (await getCollection('robots')).sort(byOrder);
 ---
 
 <Base title="Robots" description={description}>
-  <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
+  <PageHeader title={title} lede={lede} />
 
   <section class="section">
     <div class="wrap">
@@ -28,7 +28,6 @@ const robots = (await getCollection('robots')).sort(byOrder);
             <div class="rcard__body">
               <div class="rcard__meta">
                 <span class="rcard__season">{r.data.season}</span>
-                <span class="rcard__status">{r.data.status}</span>
               </div>
               <h2 class="ph">{r.data.name}</h2>
               <p class="ph">{r.data.summary}</p>
@@ -70,13 +69,6 @@ const robots = (await getCollection('robots')).sort(byOrder);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent-soft);
-  }
-  .rcard__status {
-    font-size: 0.7rem;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    color: var(--text-faint);
   }
   .rcard h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
   .rcard p { font-size: 0.92rem; }

@@ -8,7 +8,7 @@ import subteamData from '../data/subteams.json';
 import { loadPage, isPlaceholder } from '../lib/content';
 import { url } from '../lib/url';
 
-const { title, eyebrow, lede, description, Content, components } = await loadPage('about');
+const { title, lede, description, Content, components } = await loadPage('about');
 
 // Filenames inside public/team/. Add or remove as photos come in.
 const teamPhotos = ['assembly-ftm.jpg', 'assembly2-ftm.jpg', 'sw-elec-ftm.jpg'];
@@ -17,7 +17,7 @@ const subteams = [...subteamData.subteams].sort((a, b) => a.order - b.order);
 ---
 
 <Base title="About" description={description}>
-  <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
+  <PageHeader title={title} lede={lede} />
 
   <section class="section">
     <div class="wrap split">
@@ -36,7 +36,6 @@ const subteams = [...subteamData.subteams].sort((a, b) => a.order - b.order);
 
   <section class="section alt">
     <div class="wrap">
-      <span class="eyebrow">Structure</span>
       <h2>Subteams</h2>
       <div class="grid grid-3 sub">
         {subteams.map((s) => (
